@@ -1,0 +1,39 @@
+function handleFastLoot()
+    mz = false
+    PressAndReleaseKey("i")
+    i = 0
+    mx = 11520  -- Tùy chỉnh giá trị tọa độ x
+    my = 52870  -- Tùy chỉnh giá trị tọa độ y
+    mybl = 5735  -- Tùy chỉnh giá trị khoảng cách y
+    mxi = 65001  -- Tùy chỉnh giá trị tọa độ x khi thả chuột
+    myi = 65006  -- Tùy chỉnh giá trị tọa độ y khi thả chuột
+
+    if kp then
+        mx = 11520 * 2
+        mybl = math.ceil(5735 * 1.05)
+    end
+
+    repeat
+        MoveMouseTo(mx, my)
+        PressMouseButton(1)
+        MoveMouseTo(mx + 2000, my)
+        PressMouseButton(1)
+        MoveMouseTo(mx, my)
+        PressMouseButton(1)
+        MoveMouseTo(mxi, myi)
+        ReleaseMouseButton(1)
+        MoveMouseTo(mxi + 2000, myi)
+        ReleaseMouseButton(1)
+        MoveMouseTo(mxi, myi)
+        ReleaseMouseButton(1)
+        my = my - mybl
+        i = i + 1
+    until i > 7
+
+    PressAndReleaseKey("i")
+    mz = true
+
+    if zdzd then
+        PressAndReleaseKey("R")
+    end
+end
